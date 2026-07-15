@@ -249,7 +249,7 @@ st.markdown("---")
 # ----------------------------------------------------------------------------
 # WORD COUNT ANALYSIS
 # ----------------------------------------------------------------------------
-st.markdown("## ✍️ Word Count: Meccan vs Medinan")
+st.markdown("## 🧮 Word Count: Meccan vs Medinan")
 
 c1, c2 = st.columns(2)
 
