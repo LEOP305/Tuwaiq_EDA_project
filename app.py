@@ -19,6 +19,7 @@ st.set_page_config(
 # ----------------------------------------------------------------------------
 st.markdown(
     """
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Amiri+Quran&display=swap" rel="stylesheet">
     <style>
     .stApp {
         background-color: #07211a;
@@ -45,10 +46,10 @@ st.markdown(
         border: 1px solid #d4af37;
     }
     .hero-ayah {
-        font-family: "Traditional Arabic", "Amiri", serif;
+        font-family: "Amiri Quran", "Amiri", "Traditional Arabic", "Scheherazade New", serif;
         font-size: 2.1rem;
         color: #f4e9c9;
-        line-height: 2.4;
+        line-height: 2.6;
         direction: rtl;
     }
     .hero-translation {
@@ -150,7 +151,7 @@ except FileNotFoundError:
 # BUILD SURAH SUMMARY (same as notebook)
 # ----------------------------------------------------------------------------
 surah_summary = (
-    df.groupby(['surah_no', 'surah_name_ar', 'surah_name_en', 'place_of_revelation'])
+    df.groupby(['surah_no', 'surah_name_en', 'place_of_revelation'])
     .agg(total_ayah_surah=('total_ayah_surah', 'first'),
          total_words=('no_of_word_ayah', 'sum'))
     .reset_index()
