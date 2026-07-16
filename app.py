@@ -305,7 +305,7 @@ c1, c2 = st.columns(2)
 with c1:
     top10_ayah = surah_summary.sort_values('total_ayah_surah', ascending=False).head(10)
     fig, ax = plt.subplots(figsize=(7, 5))
-    sns.barplot(data=top10_ayah, x='surah_name_en', y='total_ayah_surah', hue='place_of_revelation',
+    sns.barplot(data=top10_ayah, x='surah_name_en', y='total_ayah_surah', hue='place_of_revelation', hue_order=['Meccan', 'Medinan'],
                 palette=['#1c6b45', '#d4af37'], dodge=False, ax=ax)
     ax.set_title('Top 10 Surahs by Number of Ayahs')
     plt.setp(ax.get_xticklabels(), rotation=45, ha='right')
@@ -314,7 +314,7 @@ with c1:
 with c2:
     top10_words = surah_summary.sort_values('total_words', ascending=False).head(10)
     fig, ax = plt.subplots(figsize=(7, 5))
-    sns.barplot(data=top10_words, x='surah_name_en', y='total_words', hue='place_of_revelation',
+    sns.barplot(data=top10_words, x='surah_name_en', y='total_words', hue='place_of_revelation', hue_order=['Meccan', 'Medinan'],
                 palette=['#1c6b45', '#d4af37'], dodge=False, ax=ax)
     ax.set_title('Top 10 Surahs by Total Word Count')
     plt.setp(ax.get_xticklabels(), rotation=45, ha='right')
